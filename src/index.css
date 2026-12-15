@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Construction products & equipment brand: charcoal and warm stone, with safety orange as the accent. */
+@theme {
+  --color-brand: #d9520b;
+  --color-brand-dark: #b4430a;
+  --color-amber: #f5a524;
+  --color-ink: #16181c;
+  --color-navy: #17191d;
+  --color-navy-2: #23262c;
+  --color-steel: #5f646d;
+  --color-mist: #f5f4f1;
+  --color-hair: #e7e4df;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #c3cad4 #f4f6f9; }
+html, body { overflow-x: hidden; max-width: 100%; }
+body { margin: 0; font-family: var(--font-sans); color: var(--color-ink); background: #fff; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button:not(:disabled), select:not(:disabled), label:has(input[type="checkbox"]) { cursor: pointer; }
+img { max-width: 100%; display: block; }
+::selection { background: rgba(217, 82, 11, .18); }
+
+/* Engineering grid and soft glows for the dark hero panels. */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.bg-grid-fade { mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%); }
+.glow-red { background: radial-gradient(600px 380px at 85% 10%, rgba(245,165,36,.20), transparent 70%); }
+.glow-steel { background: radial-gradient(700px 500px at 0% 100%, rgba(217,82,11,.14), transparent 70%); }
+
+/* Rich text written in the admin. */
+.prose-corp p { margin: 0 0 1em; line-height: 1.75; color: #3b4758; }
+.prose-corp ul { margin: 0 0 1em; padding-left: 1.2em; list-style: disc; color: #3b4758; }
+.prose-corp li { margin: .3em 0; }
+.prose-corp h2, .prose-corp h3 { margin: 1.4em 0 .5em; color: var(--color-ink); }
+
+/* Page and scroll motion */
+@keyframes pageFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.page-fade { animation: pageFade .45s ease-out both; }
+[data-reveal] { opacity: 0; }
+[data-reveal].in { animation: rise .8s cubic-bezier(.22,.61,.36,1) var(--d, 0ms) both; }
+.hero-rise > * { animation: rise .9s cubic-bezier(.22,.61,.36,1) both; }
+.hero-rise > *:nth-child(2) { animation-delay: .1s; }
+.hero-rise > *:nth-child(3) { animation-delay: .2s; }
+.hero-rise > *:nth-child(4) { animation-delay: .3s; }
+@keyframes shake { 0%,100% { transform: none } 20%,60% { transform: translateX(-5px) } 40%,80% { transform: translateX(5px) } }
+.shake { animation: shake .4s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-reveal] { opacity: 1 !important; animation: none !important; }
+  .page-fade, .hero-rise > *, .shake { animation: none !important; }
+}
+
+/* Hazard-stripe accent bar */
+.stripe { background: repeating-linear-gradient(-45deg, var(--color-amber) 0 12px, var(--color-ink) 12px 24px); }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+.dock-in { animation: pop .4s .6s cubic-bezier(.22,.61,.36,1) both; }
